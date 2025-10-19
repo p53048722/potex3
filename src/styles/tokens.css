@@ -1,0 +1,103 @@
+/**
+ * Design tokens (CSS variables)
+ * Purpose: Centralize brand colors and spacing tokens for consistent styling.
+ * Usage: Tailwind arbitrary values, e.g., bg-[var(--evergreen)], text-[var(--gray-900)]
+ */
+:root {
+  /* Brand Greens */
+  --evergreen: #215C45; /* Main: headings, primary CTA */
+  --pine: #2F6B4F; /* Secondary: interactive emphasis */
+  /* Neutrals */
+  --sand: #F7F3EE; /* Background */
+  --accent-brown: #A06E3B; /* Accents, separators, tags */
+  --gray-900: #1F2937; /* Text dark */
+  --gray-600: #4B5563; /* Text mid */
+  --border: #E5E7EB; /* Border neutral */
+  /* Layout */
+  --container: 1200px;
+  /* Focus outline */
+  --focus: #1F4D36;
+}
+
+/* Base helpers */
+html, body, #root {
+  height: 100%;
+}
+body {
+  background: var(--sand);
+  color: var(--gray-900);
+}
+
+/* Focus visible for keyboard users */
+*:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Utilities */
+.container-max {
+  max-width: var(--container);
+}
+
+/* Elevation */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.shadow-soft {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.btn-base {
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--evergreen);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--pine);
+  color: #fff;
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--gray-900);
+}
+
+.badge-accent {
+  background: color-mix(in oklab, var(--accent-brown) 12%, white);
+  color: var(--accent-brown);
+  border: 1px solid color-mix(in oklab, var(--accent-brown) 40%, white);
+  border-radius: 999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* Mobile drawer anim */
+.drawer-enter {
+  transform: translateX(100%);
+  opacity: 0;
+}
+.drawer-enter-active {
+  transform: translateX(0%);
+  opacity: 1;
+  transition: all 200ms ease;
+}
+.drawer-exit {
+  transform: translateX(0%);
+  opacity: 1;
+}
+.drawer-exit-active {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: all 200ms ease;
+}
